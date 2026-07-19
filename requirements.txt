@@ -1,0 +1,5 @@
+langgraph==1.0.8
+openai==2.15.0
+pydantic>=2.7,<3
+pytest==9.0.2
+

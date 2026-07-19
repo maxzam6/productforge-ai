@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "productforge-ai"
+version = "1.0.0"
+description = "An evidence-driven LangGraph multi-agent workflow for product definition."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "ProductForge AI Contributors" }]
+dependencies = [
+  "langgraph==1.0.8",
+  "openai==2.15.0",
+  "pydantic>=2.7,<3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.0.2"]
+
+[project.scripts]
+productforge = "productforge.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+productforge = ["knowledge_base.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
